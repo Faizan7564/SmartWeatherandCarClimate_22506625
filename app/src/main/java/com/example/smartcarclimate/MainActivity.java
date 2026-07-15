@@ -20,10 +20,10 @@ public class MainActivity extends Activity {
     private Button driverPlus, driverMinus, passengerPlus, passengerMinus;
     private Button acButton, autoButton, recircButton, frontDefrostButton, rearDefrostButton;
     private SeekBar fanSeekBar;
-
-    private double driverTemp = 22.0;
-    private double passengerTemp = 22.0;
-    private double cabinTemp = 25.0;
+ /// here we define all the parameters
+    private double TempDriver = 20.0;
+    private double TempPassenger = 22.0;
+    private double cabinT = 25.0;
     private int humidity = 48;
     private int outsideTemp = 14;
 
@@ -90,22 +90,22 @@ public class MainActivity extends Activity {
 
     private void setupButtons() {
         driverPlus.setOnClickListener(v -> {
-            driverTemp += 0.5;
+            TempDriver += 0.5;
             updateUI();
         });
 
         driverMinus.setOnClickListener(v -> {
-            driverTemp -= 0.5;
+            TempDriver -= 0.5;
             updateUI();
         });
 
         passengerPlus.setOnClickListener(v -> {
-            passengerTemp += 0.5;
+            TempPassenger += 0.5;
             updateUI();
         });
 
         passengerMinus.setOnClickListener(v -> {
-            passengerTemp -= 0.5;
+            TempPassenger -= 0.5;
             updateUI();
         });
 
@@ -154,12 +154,12 @@ public class MainActivity extends Activity {
     private void simulateCabinSensorData() {
         double change = (random.nextDouble() - 0.5);
 
-        if (acOn && cabinTemp > driverTemp) {
-            cabinTemp -= 0.4;
+        if (acOn && cabinT > TempDriver) {
+            cabinT -= 0.4;
         } else if (!acOn) {
-            cabinTemp += 0.2;
+            cabinT += 0.2;
         } else {
-            cabinTemp += change;
+            cabinT += change;
         }
 
         if (frontDefrost || rearDefrost) {
@@ -179,9 +179,9 @@ public class MainActivity extends Activity {
     private void updateUI() {
         limitTemperatureValues();
 
-        driverTempText.setText(df.format(driverTemp) + "°C");
-        passengerTempText.setText(df.format(passengerTemp) + "°C");
-        cabinTempText.setText("Cabin: " + df.format(cabinTemp) + "°C");
+        driverTempText.setText(df.format(TempDriver) + "°C");
+        passengerTempText.setText(df.format(TempPassenger) + "°C");
+        cabinTempText.setText("Cabin: " + df.format(cabinT) + "°C");
         humidityText.setText("Humidity: " + humidity + "%");
         fanText.setText("Fan Speed: " + fanSeekBar.getProgress() + "/5");
 
@@ -205,11 +205,11 @@ public class MainActivity extends Activity {
     }
 
     private void updateClimateStatus() {
-        if (cabinTemp > 30) {
+        if (cabinT > 30) {
             statusText.setText("Status: Cabin Too Hot");
             statusText.setTextColor(Color.parseColor("#FF6B6B"));
             alertText.setText("⚠ Cooling recommended. Turn AC ON or increase fan speed.");
-        } else if (cabinTemp < 16) {
+        } else if (cabinT < 16) {
             statusText.setText("Status: Cabin Too Cold");
             statusText.setTextColor(Color.parseColor("#74C0FC"));
             alertText.setText("⚠ Heating recommended. Increase cabin temperature.");
@@ -255,11 +255,11 @@ public class MainActivity extends Activity {
     }
 
     private void limitTemperatureValues() {
-        if (driverTemp < 16) driverTemp = 16;
-        if (driverTemp > 32) driverTemp = 32;
+        if (TempDriver < 16) TempDriver = 16;
+        if (TempDriver > 32) TempDriver = 32;
 
-        if (passengerTemp < 16) passengerTemp = 16;
-        if (passengerTemp > 32) passengerTemp = 32;
+        if (TempPassenger < 16) TempPassenger = 16;
+        if (TempPassenger > 32) TempPassenger = 32;
     }
 
     @Override
